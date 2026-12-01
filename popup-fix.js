@@ -1,5 +1,68 @@
-/* Independent popup wiring: keeps header dialogs working even if unrelated page scripts fail. */
+/* Independent popup wiring plus a persistent floating header and a short welcome splash. */
 (() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    html { scroll-padding-top: 104px; }
+    body { padding-top: 98px !important; }
+    .topbar {
+      position: fixed !important;
+      z-index: 11000 !important;
+      top: 12px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: min(1200px, calc(100% - 32px)) !important;
+      min-height: 68px !important;
+      height: 68px !important;
+      padding: 0 22px !important;
+      border: 1px solid rgba(255, 66, 83, .4) !important;
+      border-radius: 22px !important;
+      background: rgba(8, 6, 8, .88) !important;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .48), 0 0 28px rgba(255, 40, 60, .12) !important;
+      backdrop-filter: blur(22px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+    }
+    .topbar .pacman-brand em { color: #ff5265 !important; }
+    .topbar .brand-status-dot { background: #ff3048 !important; box-shadow: 0 0 12px #ff3048 !important; }
+    .welcome-screen {
+      z-index: 10990 !important;
+      background: radial-gradient(ellipse at center, rgba(106, 10, 25, .48), rgba(4, 3, 5, .96) 72%) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      transition: opacity .32s ease, visibility .32s ease !important;
+    }
+    .welcome-screen .welcome-card {
+      display: grid !important;
+      place-items: center !important;
+      width: min(440px, calc(100vw - 40px)) !important;
+      min-height: 190px !important;
+      padding: 38px 28px !important;
+      border: 1px solid rgba(255, 65, 83, .48) !important;
+      border-radius: 28px !important;
+      background: linear-gradient(145deg, rgba(54, 10, 18, .96), rgba(12, 8, 11, .98)) !important;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .55), 0 0 45px rgba(255, 40, 60, .22) !important;
+      text-align: center !important;
+    }
+    .welcome-splash-message {
+      color: #fff !important;
+      font: 800 clamp(34px, 8vw, 54px)/1.1 Outfit, Inter, system-ui, sans-serif !important;
+      letter-spacing: -.045em !important;
+      text-shadow: 0 0 28px rgba(255, 45, 68, .58) !important;
+      animation: welcome-splash-in .42s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes welcome-splash-in {
+      from { opacity: 0; transform: translateY(9px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (max-width: 600px) {
+      body { padding-top: 88px !important; }
+      .topbar { top: 9px !important; width: calc(100% - 20px) !important; min-height: 62px !important; height: 62px !important; padding: 0 14px !important; border-radius: 19px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-screen, .welcome-splash-message { transition: none !important; animation: none !important; }
+    }
+  `;
+  document.head.append(style);
+
   const openDialog = (dialog) => {
     if (!dialog || dialog.open || typeof dialog.showModal !== "function") return;
     try { dialog.showModal(); } catch { dialog.setAttribute("open", ""); }
@@ -11,15 +74,29 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
-    // The welcome screen is shown once per tab. Avoid leaving its overlay over the UI on later visits.
+    // Replace the interactive language popup with a brief, automatic welcome splash.
     const welcome = document.getElementById("welcome-screen");
-    try {
-      if (welcome && sessionStorage.getItem("pacman-welcome-seen") === "1") {
+    const welcomeCard = welcome?.querySelector(".welcome-card");
+    if (welcome && welcomeCard) {
+      welcomeCard.removeAttribute("role");
+      welcomeCard.removeAttribute("aria-modal");
+      welcomeCard.removeAttribute("aria-labelledby");
+      welcomeCard.replaceChildren();
+      const message = document.createElement("div");
+      message.className = "welcome-splash-message";
+      message.setAttribute("role", "status");
+      message.textContent = "Welcome 😁";
+      welcomeCard.append(message);
+      welcome.classList.add("is-visible");
+      welcome.setAttribute("aria-hidden", "false");
+      document.body.classList.add("welcome-active");
+      window.setTimeout(() => {
         welcome.classList.remove("is-visible");
         welcome.setAttribute("aria-hidden", "true");
         document.body.classList.remove("welcome-active");
-      }
-    } catch { /* Continue if browser storage is disabled. */ }
+        welcome.remove();
+      }, 1200);
+    }
 
     const telegramDialog = document.getElementById("telegram-dialog");
     const telegramOpeners = [document.getElementById("open-telegram"), document.getElementById("hero-telegram")].filter(Boolean);
