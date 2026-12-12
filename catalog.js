@@ -63,7 +63,10 @@
         changelog.append(items);
       }
       if (rom.notes) {
-        changelog.append($("h4", "rom-section-title", "Note"), $("p", "rom-note-copy", rom.notes));
+        changelog.append($("h4", "rom-section-title", "Note"));
+        const items = $("ul", "rom-changelog-list");
+        items.append($("li", "", rom.notes));
+        changelog.append(items);
       }
       content.append(changelog);
     }
