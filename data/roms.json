@@ -5,6 +5,25 @@
       "codename": "Pacman",
       "roms": [
         {
+          "id": "karo-hyperos-4-stable-pacman",
+          "name": "Karo HyperOS-4",
+          "category": "HyperOS",
+          "version": "Stable Global",
+          "android": "HyperOS 4",
+          "build": "Stable",
+          "device": "PACMAN · Nothing Phone (2a)",
+          "maintainer": "@cdn_pacman",
+          "details": "Stable Global build for Nothing Phone (2a), codename PACMAN.\n\nChangelog:\nLag fix · 120 Hz stable · Improved RAM management · Haptics improvement · 5G and VoNR fix · Battery drain fix · Outdoor brightness fix · Bottom keyboard · Glass blur · AVB and DSV disabled · New ISO Quick Settings panel · New volume panel · New Security app · Dolby Vision · Lockscreen widgets · New AOD · Stack widget support\n\nFeature notes:\nAll Xiaomi flagship features unlocked. Fingerprint and face unlock removed. Play Integrity passes the basic check by default, but third-party app compatibility can vary. Non-rooted by default.\n\nMaintainer: @cdn_pacman\nSpecial thanks: @dronxtu for helping with the ROM and fixes · @kakathic for tools · @kakashi1v1 for modded apps",
+          "screenshotFolder": "assets/roms/pacman/karo-hyperos-4-stable-pacman/",
+          "screenshots": [],
+          "downloads": [
+            {
+              "label": "ROM",
+              "url": "https://drive.google.com/file/d/1v1MqJDhfJcePUttPgyE-qbJiwqvCEZPL/view?usp=drivesdk"
+            }
+          ]
+        },
+        {
           "id": "hyperos-1.0-alpha-v1",
           "name": "HyperOS-1.0",
           "version": "Alpha V1 (Beta Build)",
