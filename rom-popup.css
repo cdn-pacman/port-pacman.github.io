@@ -16,6 +16,14 @@
 .rom-tab.is-active{border-color:rgba(255,255,255,.14)!important;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.045))!important;color:#fff!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 20px rgba(255,75,73,.09)!important}
 .rom-panel{min-height:170px;max-height:min(48dvh,440px);overflow:auto;overscroll-behavior:contain;padding:2px 3px 4px;flex:1 1 auto;touch-action:pan-y}
 .rom-about-content{display:grid;gap:16px}.rom-summary{margin:0;color:#d4d2d9;font-size:14px;line-height:1.75;white-space:pre-line}
+.rom-changelog,.rom-notes,.rom-credits{padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.rom-section-title{margin:0 0 12px;color:#fff;font:750 14px Outfit,Inter,sans-serif}
+.rom-changelog-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.rom-changelog-list li{position:relative;padding-left:17px;color:#d4d2d9;font-size:12px;line-height:1.6}
+.rom-changelog-list li::before{position:absolute;left:0;color:#ff8792;content:"•"}
+.rom-notes{margin:0;color:#c5c3cc;font-size:12px;line-height:1.7}
+.rom-credits{display:grid;gap:6px;padding:13px 16px}
+.rom-credits p{margin:0;color:#92909c;font-size:11px;line-height:1.6}
 .rom-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.rom-spec{min-width:0;padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.045)}.rom-spec-label{display:block;margin-bottom:6px;color:#92909c;font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.rom-spec-value{display:block;color:#f3f1f5;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .rom-screenshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rom-screenshot{display:block;width:100%;max-height:340px;aspect-ratio:9/16;object-fit:cover;border:1px solid rgba(255,255,255,.14);border-radius:15px;background:rgba(255,255,255,.04);cursor:zoom-in}
 .rom-download-list{display:grid;gap:10px}.rom-download-action{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 18px;border:1px solid rgba(255,255,255,.17);border-radius:15px;background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,.035));color:#fff;text-align:center;text-decoration:none;font-size:13px;font-weight:750;box-shadow:inset 0 1px rgba(255,255,255,.08);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}

@@ -43,6 +43,20 @@
   function renderAbout(rom) {
     const content = $("div", "rom-about-content");
     content.append($("p", "rom-summary", rom.details || "Custom ROM for Nothing Phone (2a), codename PACMAN."));
+    if (Array.isArray(rom.changelog) && rom.changelog.length) {
+      const changelog = $("section", "rom-changelog");
+      changelog.append($("h3", "rom-section-title", "Changelog"));
+      const items = $("ul", "rom-changelog-list");
+      rom.changelog.forEach((entry) => items.append($("li", "", entry)));
+      changelog.append(items);
+      content.append(changelog);
+    }
+    if (rom.notes) content.append($("p", "rom-notes", rom.notes));
+    if (Array.isArray(rom.credits) && rom.credits.length) {
+      const credits = $("div", "rom-credits");
+      rom.credits.forEach((entry) => credits.append($("p", "", entry)));
+      content.append(credits);
+    }
     const specs = $("div", "rom-spec-grid");
     [["Android", rom.android], ["Device", rom.device || "Nothing Phone (2a) · PACMAN"], ["Build", rom.build || rom.version], ["Security patch", rom.securityPatch]].filter(([, value]) => value).forEach(([label, value]) => { const item = $("article", "rom-spec"); item.append($("span", "rom-spec-label", label), $("strong", "rom-spec-value", value)); specs.append(item); });
     if (specs.childElementCount) content.append(specs);

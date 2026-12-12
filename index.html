@@ -11,12 +11,12 @@
   <link rel="stylesheet" href="catalog.css?v=journey-3">
   <link rel="stylesheet" href="effects.css?v=journey-3">
   <link rel="stylesheet" href="polish.css?v=journey-3">
-  <link rel="stylesheet" href="rom-popup.css?v=journey-3">
+  <link rel="stylesheet" href="rom-popup.css?v=rom-details-1">
   <link rel="stylesheet" href="journey.css?v=journey-3">
   <link rel="stylesheet" href="finishing.css?v=journey-3">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DotGothic16&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="script.js?v=journey-3" defer></script>
-  <script src="catalog.js?v=journey-3" defer></script>
+  <script src="catalog.js?v=rom-details-1" defer></script>
   <script src="interactions.js?v=journey-3" defer></script>
   <script src="rom-library.js?v=journey-3" defer></script>
   <script src="welcome.js?v=journey-3" defer></script>
@@ -52,7 +52,21 @@
     </section>
   </main>
   <footer class="site-footer"><a class="brand pacman-brand" href="#home"><span class="brand-status-dot" aria-hidden="true"></span><span class="brand-name">Pacman Port <em>ROMs</em></span></a><p>Independent Pacman custom-ROM project.</p></footer>
-  <dialog id="rom-dialog" class="site-dialog rom-dialog rom-experience" aria-labelledby="rom-dialog-title"><button type="button" class="dialog-close" data-close-dialog="rom-dialog" aria-label="Close ROM details">×</button><button type="button" class="rom-prev" id="rom-prev" aria-label="Previous ROM">‹</button><button type="button" class="rom-next" id="rom-next" aria-label="Next ROM">›</button><div id="rom-dialog-content"></div></dialog>
+  <dialog id="rom-dialog" class="site-dialog rom-dialog rom-experience" aria-labelledby="rom-dialog-title">
+    <button type="button" class="dialog-close" data-close-dialog="rom-dialog" aria-label="Close ROM details">×</button>
+    <header class="rom-dialog-head">
+      <span class="rom-kicker">Pacman ROM</span>
+      <h2 id="rom-dialog-title">ROM details</h2>
+      <p class="rom-maintainers" id="rom-dialog-device"></p>
+      <div class="rom-switcher" aria-label="Browse ROMs"><span id="rom-position"></span><button type="button" id="rom-prev" aria-label="Previous ROM">‹</button><button type="button" id="rom-next" aria-label="Next ROM">›</button></div>
+    </header>
+    <div class="rom-tabs" role="tablist" aria-label="ROM information">
+      <button type="button" class="rom-tab is-active" id="rom-tab-about" data-rom-tab="about" role="tab" aria-selected="true">About</button>
+      <button type="button" class="rom-tab" id="rom-tab-screenshots" data-rom-tab="screenshots" role="tab" aria-selected="false" tabindex="-1">Screenshots</button>
+      <button type="button" class="rom-tab" id="rom-tab-downloads" data-rom-tab="downloads" role="tab" aria-selected="false" tabindex="-1">Downloads</button>
+    </div>
+    <section class="rom-panel" id="rom-panel" role="tabpanel" aria-labelledby="rom-tab-about"></section>
+  </dialog>
   <dialog id="screenshot-viewer" class="screenshot-viewer" aria-label="ROM screenshot viewer"><button type="button" class="viewer-close" aria-label="Close screenshot viewer">×</button><button type="button" class="viewer-prev" aria-label="Previous screenshot">‹</button><button type="button" class="viewer-next" aria-label="Next screenshot">›</button><div id="screenshot-viewer-content"></div></dialog>
   <dialog id="release-dialog" class="site-dialog release-dialog" aria-labelledby="release-dialog-title"><button type="button" class="dialog-close" data-close-dialog="release-dialog" aria-label="Close release notifications">×</button><h2 id="release-dialog-title">Release notifications</h2><div id="release-list"></div></dialog>
   <dialog id="telegram-dialog" class="telegram-dialog" aria-labelledby="telegram-title"><button type="button" class="dialog-close" id="close-telegram" aria-label="Close Telegram dashboard">×</button><h2 id="telegram-title">Telegram</h2><div class="telegram-options"><a class="telegram-option" href="https://t.me/NothingPhone2a" target="_blank" rel="noopener noreferrer">Nothing Phone (2a) Community</a></div></dialog>

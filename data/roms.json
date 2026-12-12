@@ -13,7 +13,21 @@
           "build": "Stable",
           "device": "PACMAN · Nothing Phone (2a)",
           "maintainer": "@cdn_pacman",
-          "details": "Stable Global build for Nothing Phone (2a), codename PACMAN.\n\nChangelog:\nLag fix · 120 Hz stable · Improved RAM management · Haptics improvement · 5G and VoNR fix · Battery drain fix · Outdoor brightness fix · Bottom keyboard · Glass blur · AVB and DSV disabled · New ISO Quick Settings panel · New volume panel · New Security app · Dolby Vision · Lockscreen widgets · New AOD · Stack widget support\n\nFeature notes:\nAll Xiaomi flagship features unlocked. Fingerprint and face unlock removed. Play Integrity passes the basic check by default, but third-party app compatibility can vary. Non-rooted by default.\n\nMaintainer: @cdn_pacman\nSpecial thanks: @dronxtu for helping with the ROM and fixes · @kakathic for tools · @kakashi1v1 for modded apps",
+          "details": "Stable Global build for Nothing Phone (2a), codename PACMAN.",
+          "changelog": [
+            "Fixed lag and stabilized 120 Hz",
+            "Improved RAM management and haptics",
+            "Fixed 5G, VoNR, battery drain, and outdoor brightness",
+            "Added bottom keyboard and glass blur",
+            "Disabled AVB and DSV",
+            "Added new ISO Quick Settings panel, volume panel, and Security app",
+            "Added Dolby Vision, lockscreen widgets, new AOD, and stack widget support"
+          ],
+          "notes": "All Xiaomi flagship features are unlocked. Fingerprint and face unlock are removed. Play Integrity passes basic checks by default; compatibility with banking and other apps may vary. Non-rooted by default.",
+          "credits": [
+            "Maintainer: @cdn_pacman",
+            "Special thanks to @dronxtu for ROM help and fixes, @kakathic for tools, and @kakashi1v1 for modded apps"
+          ],
           "screenshotFolder": "assets/roms/pacman/karo-hyperos-4-stable-pacman/",
           "screenshots": [],
           "downloads": [
