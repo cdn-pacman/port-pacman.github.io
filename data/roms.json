@@ -6,7 +6,7 @@
       "roms": [
         {
           "id": "karo-hyperos-4-stable-pacman",
-          "name": "Karo HyperOS-4",
+          "name": "HyperOS-4",
           "category": "HyperOS",
           "version": "Stable Global",
           "android": "Android 17",
